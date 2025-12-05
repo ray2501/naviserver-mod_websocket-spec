@@ -1,0 +1,20 @@
+--- log-view.adp.org	2025-12-05 19:47:40.007788972 +0800
++++ log-view.adp	2025-12-05 19:48:12.773635256 +0800
+@@ -1,6 +1,6 @@
+ <!DOCTYPE html>
+ <% 
+-   set host [ad_host] 
++   set host [ns_info hostname] 
+    set port [ns_config [ns_driversection] port [ns_conn port]]
+    set wsProtocol [expr {[ns_conn protocol] eq "http" ? "ws" : "wss"}]
+    set baseUrl [string trimright $host:$port/[ns_conn url] /]
+--- chat.adp.org	2025-12-05 19:47:31.683792967 +0800
++++ chat.adp	2025-12-05 19:47:54.381463675 +0800
+@@ -1,6 +1,6 @@
+ <!DOCTYPE html>
+ <%
+-   set host [ad_host]
++   set host [ns_info hostname]
+    set wsProtocol [expr {[ns_conn protocol] eq "http" ? "ws" : "wss"}]
+    set port [ns_config [ns_driversection] port [ns_conn port]]
+    set baseUrl [string trimright $host:$port/[ns_conn url]]
